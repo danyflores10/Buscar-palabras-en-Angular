@@ -1,0 +1,77 @@
+:host { display:block; padding:32px 16px; background:#0b1020; min-height:100vh; color:#e8ecf1; font-family:Inter, system-ui, sans-serif; }
+.wrap { max-width:860px; margin:0 auto; }
+
+.hero { margin-bottom:24px; }
+.hero h1 { font-size:32px; margin:0; font-weight:800; letter-spacing:0.3px; }
+.hero h1 span { color:#6ee7ff; }
+.hero .sub { opacity:.8; margin-top:4px; }
+
+.card {
+  background:linear-gradient(180deg, #121a36 0%, #0f1630 100%);
+  border:1px solid #1e2a55;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.03);
+  border-radius:16px; padding:20px; margin-bottom:16px;
+}
+
+.row { display:flex; gap:10px; align-items:center; }
+.row input {
+  flex:1 1 auto; background:#0e1430; border:1px solid #243066; color:#e8ecf1;
+  padding:12px 14px; border-radius:12px; outline:none;
+}
+.row input:focus { border-color:#6ee7ff; box-shadow:0 0 0 3px rgba(110,231,255,.15); }
+
+.btn {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid transparent; padding:10px 14px; border-radius:12px;
+  font-weight:700; cursor:pointer; transition:.2s ease;
+  background:#1b254d; color:#e8ecf1;
+}
+.btn:disabled { opacity:.6; cursor:not-allowed; }
+.btn.primary { background:#2563eb; }
+.btn.primary:hover { filter:brightness(1.08); }
+.btn.success { background:#16a34a; }
+.btn.ghost { background:transparent; border-color:#2b396f; }
+.btn.pill { border-radius:999px; padding:10px 18px; }
+
+.list { margin:0; padding-left:22px; }
+.item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed #253061; }
+.item:last-child { border-bottom:none; }
+.text { font-size:16px; }
+
+.actions { display:flex; gap:10px; }
+.icon {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; border-radius:12px;
+  background:#1b254d; border:1px solid #2b396f; color:#e8ecf1;
+  transition:.2s ease; cursor:pointer;
+}
+.icon:hover { transform:translateY(-1px) scale(1.02); }
+.icon.danger { background:#991b1b; border-color:#7f1d1d; }
+.empty { opacity:.7; text-align:center; padding:8px 0; }
+
+/* efecto “sticker” */
+.sticker {
+  position:relative;
+  box-shadow:
+    0 12px 24px rgba(0,0,0,.35),
+    0 2px 0 rgba(255,255,255,.06) inset;
+}
+.sticker::after {
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:18px;
+  background:conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,.08), rgba(255,255,255,0) 30%, rgba(255,255,255,.08) 60%, rgba(255,255,255,0) 100%);
+  filter:blur(8px);
+  z-index:-1;
+  opacity:.35;
+}
+
+/* Material Symbols Rounded (rellenos “reales”) */
+.msr {
+  font-variation-settings: 'FILL' 1, 'wght' 550, 'GRAD' 0, 'opsz' 24;
+  font-size:22px;
+  line-height:1;
+}
+.icon .msr { font-size:22px; }
+.icon.danger .msr { color:#ffd2d2; }

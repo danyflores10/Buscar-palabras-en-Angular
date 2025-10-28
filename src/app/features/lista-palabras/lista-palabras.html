@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@1;wght@500;GRAD@0;opsz@24" />
+
+<div class="wrap">
+  <header class="hero">
+    <h1>Mi lista de <span>Palabras</span></h1>
+    <p class="sub">Total: {{ total() }}</p>
+  </header>
+
+  <section class="card">
+    <h2>Agregar Nueva Palabra</h2>
+    <div class="row">
+      <input type="text" [(ngModel)]="nueva" placeholder="Escriba palabra" (keyup.enter)="agregar()" />
+      <button class="btn primary" (click)="agregar()" [disabled]="!nueva.trim()">Agregar</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lista de palabras</h2>
+    <ol class="list">
+      <li *ngFor="let p of palabras(); trackBy: trackById">
+        <div *ngIf="editId === p.id; else vista" class="row edit">
+          <input type="text" [(ngModel)]="editTexto" placeholder="Editar palabra" (keyup.enter)="guardar()" />
+          <button class="btn success" (click)="guardar()">Guardar</button>
+          <button class="btn ghost" (click)="cancelar()">Cancelar</button>
+        </div>
+
+        <ng-template #vista>
+          <div class="item">
+            <span class="text">{{ p.texto }}</span>
+            <div class="actions">
+              <button class="icon" title="Editar" (click)="editar(p)">✏️</button>
+              <button class="icon danger" title="Eliminar" (click)="eliminar(p.id)">🗑️</button>
+            </div>
+          </div>
+        </ng-template>
+      </li>
+    </ol>
+
+    <p *ngIf="!palabras().length" class="empty">Aún no hay palabras.</p>
+  </section>
+</div>
